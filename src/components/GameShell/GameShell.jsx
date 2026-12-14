@@ -17,6 +17,7 @@ const FOCUSABLE_SELECTOR =
 
 export default function GameShell({ title, children, instructions }) {
   const [score, setScore] = useState(0);
+  const [round, setRound] = useState(0);
   const [gameOver, setGameOver] = useState(false);
   const [paused, setPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useLocalStorage("gv_sound_enabled", true);
@@ -50,6 +51,7 @@ export default function GameShell({ title, children, instructions }) {
   }, [gameOver]);
 
   const handleRestart = useCallback(() => {
+    setRound((previous) => previous + 1);
     setScore(0);
     setGameOver(false);
     setPaused(false);
@@ -256,7 +258,7 @@ export default function GameShell({ title, children, instructions }) {
               <small>Press P to pause or resume while the game area is active.</small>
             </SInstructionDetails>
           )}
-          <SContent>{children}</SContent>
+          <SContent key={round}>{children}</SContent>
         </SBackground>
 
         {modalOpen && (
